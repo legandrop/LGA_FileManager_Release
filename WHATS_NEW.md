@@ -1,5 +1,12 @@
 # What's new in LGA FileManager S3
 
+## v1.01 (2026-12-02)
+
+- **New:** Priority Download y Priority Upload: con click derecho, con Ctrl+Shift+← / Ctrl+Shift+→, o con Shift+click en las flechas de Download y Upload, lo que elegiste pasa adelante de todo lo que ya estaba en la cola y arranca apenas se libera lugar.
+- **Improved:** Al subir un shot o una carpeta, los cachés y los intermedios de PlateWorker (cache, las corridas a medio terminar y lo que se dio de baja en cada workflow o proyecto) quedan afuera, así que la subida ya no carga cientos de GB que nadie usa. Para subir alguna de esas carpetas igual, elegila y subila.
+- **Fixed:** Descargar o subir solo input y publish, y quedarse con las últimas versiones, ahora incluye también el review y el publish de las tasks 3D y DMP (`2_review` y `3_publish`), que antes quedaban afuera.
+- **Fixed:** Borrar una secuencia de frames (local o en Wasabi) a veces no hacía nada, sobre todo después de abrir otras carpetas. Ahora se borra siempre, y si en la misma carpeta hay dos secuencias que solo cambian en el punto o el guion bajo antes del número de frame, se borra solo la que elegiste.
+
 ## v1.002 (2026-11-12)
 
 - **New:** Con click derecho sobre un archivo o una carpeta aparece Copy as Path, que copia su ruta como texto, o su dirección s3:// si está en Wasabi (también con Ctrl+Shift+C, o Cmd+Shift+C en Mac).
