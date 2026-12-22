@@ -1,13 +1,34 @@
 # What's new in LGA FileManager S3
 
-## v1.01 (2026-12-02)
+## v1.02 (2026-12-22)
+
+- **New:** FileManager S3 funciona también con ShotSync: si la tenés instalada, usa sus credenciales de Wasabi, su disco de trabajo y sus proyectos, y muestra los estados y los colores de los shots, sin configurar nada.
+- **New:** si en la misma computadora tenés ShotSync Client y PipeSync Client, cada proyecto usa las credenciales, el bucket y el disco de la app que lo maneja, y podés transferir de los dos a la vez; si no se puede saber de cuál es un proyecto, la app te lo dice y no sube ni baja nada.
+- **New:** con ShotSync Client el disco de trabajo es N: mientras no elijas otro en Settings, y si ese disco no está, la app te pide que lo elijas. (Windows only)
+- **New:** el panel local se actualiza solo: si otro programa crea, modifica, renombra o borra archivos en la carpeta que tenés abierta, lo ves al momento, sin tocar Refresh y sin perder lo que tenías seleccionado.
+- **Improved:** al abrir, la app ofrece Studio, Client o los dos según qué credenciales de Wasabi hay en la computadora: si están solo las de Client abre directo en Client, y si están las dos abrís una pestaña Client con Ctrl+Shift+T (Cmd+Shift+T en Mac).
+- **Improved:** el panel de Wasabi se pone al día solo con lo que suben o borran otras personas en la carpeta que tenés abierta, sin tocar Refresh y sin perder lo que tenías seleccionado.
+- **Improved:** el aviso de Wasabi sin configurar o con credenciales rechazadas ahora muestra qué carpeta falló, y si lo que falta son las credenciales de Client lo dice.
+- **Improved:** con la app quieta se usa menos procesador: las pestañas que no están a la vista ya no consultan Wasabi, y los indicadores de velocidad de QUEUE y los controles internos de las transferencias trabajan solo mientras hay algo subiendo o bajando.
+- **Fixed:** si volvías a la carpeta de arriba, o entrabas a otra, antes de que terminara de cargar la anterior, la lista podía quedar mostrando la carpeta vieja con la ruta de la nueva; ahora la lista siempre es la de la ruta que ves arriba.
+- **Fixed:** subir, bajar o borrar en Wasabi dentro de una carpeta con `#`, `?` o `%` en el nombre ya no apunta a otra carpeta.
+- **Fixed:** al subir o bajar con la carpeta abierta, cada archivo en cola aparece con su nombre y al terminar queda en la lista; antes podía salir una línea sin nombre, y el archivo recién llegado desaparecer hasta tocar Refresh.
+- **Fixed:** la cantidad de archivos y el tamaño que se ven abajo de cada panel se actualizan cuando llega o se borra un archivo.
+- **Fixed:** las subidas y las bajadas que mandás desde Nuke y Nuke Studio llegan siempre: si la app estaba ocupada o recién abriendo, alguna se perdía sin avisar.
+- **Fixed:** si borrabas frames de una secuencia y quedaban menos de cuatro, los que seguían en el disco ya no desaparecen de la lista.
+- **Fixed:** la primera pestaña usa las credenciales de Client; antes abría con las de Studio y avisaba que Wasabi no estaba configurado. Si te quedó guardada así, se corrige sola. (Client only)
+- **Fixed:** en los avisos de error de Wasabi, una ruta larga ya no sale cortada. (Windows only)
+- **Fixed:** si el motor de transferencias se cierra en medio de una subida o una descarga, esa transferencia ahora figura como fallida con su motivo y las siguientes arrancan normalmente; antes quedaba trabada y había que reiniciar la app.
+- **Fixed:** cuando falla una subida, una copia o un renombrado en Wasabi, el aviso vuelve a mostrar el motivo real del error.
+
+## v1.01
 
 - **New:** Priority Download y Priority Upload: con click derecho, con Ctrl+Shift+← / Ctrl+Shift+→, o con Shift+click en las flechas de Download y Upload, lo que elegiste pasa adelante de todo lo que ya estaba en la cola y arranca apenas se libera lugar.
 - **Improved:** Al subir un shot o una carpeta, los cachés y los intermedios de PlateWorker (cache, las corridas a medio terminar y lo que se dio de baja en cada workflow o proyecto) quedan afuera, así que la subida ya no carga cientos de GB que nadie usa. Para subir alguna de esas carpetas igual, elegila y subila.
 - **Fixed:** Descargar o subir solo input y publish, y quedarse con las últimas versiones, ahora incluye también el review y el publish de las tasks 3D y DMP (`2_review` y `3_publish`), que antes quedaban afuera.
 - **Fixed:** Borrar una secuencia de frames (local o en Wasabi) a veces no hacía nada, sobre todo después de abrir otras carpetas. Ahora se borra siempre, y si en la misma carpeta hay dos secuencias que solo cambian en el punto o el guion bajo antes del número de frame, se borra solo la que elegiste.
 
-## v1.002 (2026-11-12)
+## v1.002
 
 - **New:** Con click derecho sobre un archivo o una carpeta aparece Copy as Path, que copia su ruta como texto, o su dirección s3:// si está en Wasabi (también con Ctrl+Shift+C, o Cmd+Shift+C en Mac).
 - **Improved:** Si la conexión falla al buscar o bajar una actualización, la app espera y vuelve a probar sola hasta tres veces.
@@ -17,11 +38,11 @@
 - **Fixed:** Cancelar una subida o una descarga en QUEUE ahora la frena de verdad, y una subida ya no borra de Wasabi los archivos que ya estaban aunque la hayas lanzado con Overwrite existing.
 - **Fixed:** La pausa de QUEUE ahora frena también las descargas de archivos chicos, que antes seguían bajando aunque la cola dijera Paused.
 
-## v1.001 (2026-11-03)
+## v1.001
 
 - **Fixed:** en QUEUE, el ETA ya no aparece cortado mientras se calcula: muestra --:-- hasta tener velocidad, y Stalled si la transferencia se frena.
 
-## v1.000 (2026-10-27)
+## v1.000
 
 - **Improved:** Download first, middle & last frames también aparece con Compare activo, y cada frame baja a su carpeta del shot sin tener que entrar a ella.
 - **Improved:** el botón Download del Media Manager de Nuke pregunta si saltear o pisar los archivos que ya tenés en disco, en vez de pisarlos.
@@ -31,7 +52,7 @@
 - **Fixed:** El texto de Download first, middle & last frames en el click derecho ya no se ve cortado como «middle _last».
 - **Fixed:** Download clip de Nuke Studio ya no vuelve a bajar los clips que ya tenés en disco: los saltea sin preguntar, y ya no falla con los que están abiertos en Nuke Studio.
 
-## v0.919 (2026-10-18)
+## v0.919
 
 - **New:** Nuke Studio can upload the project you just saved straight to Wasabi, asking first only if that file is already there.
 - **New:** Ctrl+Alt+click a folder (Cmd+Option+click on Mac), or right-click it and choose Expand all subfolders, to open it together with all its subfolders.
