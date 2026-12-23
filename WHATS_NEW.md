@@ -1,5 +1,12 @@
 # What's new in LGA FileManager S3
 
+## v1.04 (2026-12-23)
+
+- **Fixed:** al subir una carpeta con otras adentro, los archivos grandes podían quedarse unos 30 segundos esperando; ahora suben de corrido.
+- **Fixed:** si cancelabas una subida justo cuando un archivo estaba por reintentarse, ese archivo se subía igual; ahora al cancelar se corta en el momento.
+- **Fixed:** en QUEUE, con la limpieza automática prendida, un archivo que fallaba justo al terminar desaparecía de la lista; ahora queda como FAILED, con su Retry.
+- **Fixed:** si un archivo de una subida quedaba trabado esperando la red, los que ya habían terminado seguían figurando sin terminar en QUEUE; ahora aparecen terminados enseguida.
+
 ## v1.03 (2026-12-23)
 
 - **Improved:** FileManager S3 funciona con la nueva ShotSync, que es una sola app para Studio y Client: encuentra tus proyectos de Client sin configurar nada, y sigue andando si todavía tenés la versión anterior.
