@@ -1,5 +1,11 @@
 # What's new in LGA FileManager S3
 
+## v1.03 (2026-12-23)
+
+- **Improved:** FileManager S3 funciona con la nueva ShotSync, que es una sola app para Studio y Client: encuentra tus proyectos de Client sin configurar nada, y sigue andando si todavía tenés la versión anterior.
+- **Improved:** si actualizás ShotSync con FileManager S3 abierto, los estados y los colores de los shots de Client siguen a la vista. (Windows only)
+- **Improved:** los avisos y Settings dicen de qué app son las credenciales y el disco de Client: ShotSync o PipeSync Client.
+
 ## v1.02 (2026-12-22)
 
 - **New:** FileManager S3 funciona también con ShotSync: si la tenés instalada, usa sus credenciales de Wasabi, su disco de trabajo y sus proyectos, y muestra los estados y los colores de los shots, sin configurar nada.
