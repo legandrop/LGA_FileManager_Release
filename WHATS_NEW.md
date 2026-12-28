@@ -1,5 +1,12 @@
 # What's new in LGA FileManager S3
 
+## v1.05 (2026-12-28)
+
+- **Fixed:** si se cortaba un componente interno en medio de una descarga o una subida, la fila podía quedar abierta para siempre aunque el archivo hubiera llegado; ahora sigue y termina sola, y si no se puede queda como FAILED, con su Retry.
+- **Fixed:** si la computadora estaba muy cargada al pedir una transferencia, la app podía decir que había fallado cuando en realidad seguía, o dejar esperando a todas las siguientes; ahora se fija antes de avisar.
+- **Fixed:** si cancelabas una descarga o una subida apenas la pedías, las siguientes podían quedar esperando turno hasta reiniciar la app; ahora siguen de largo.
+- **Fixed:** con la Mac muy exigida por otros programas, la app podía quedarse congelada hasta un minuto al abrirse o al cerrarse. (macOS only)
+
 ## v1.04 (2026-12-23)
 
 - **Fixed:** al subir una carpeta con otras adentro, los archivos grandes podían quedarse unos 30 segundos esperando; ahora suben de corrido.
