@@ -1,5 +1,26 @@
 # What's new in LGA FileManager S3
 
+## v1.06 (2026-12-28)
+
+- **New:** el ícono de la barra de tareas muestra el progreso de las transferencias con una barra de color; al pasar el mouse ves cuánto falta y podés pausar. (Windows only)
+- **New:** cuando las transferencias terminan con la ventana atrás, el ícono queda con un tilde, o con un «!» si algo falló, y si tardaron más de un minuto sale además un aviso; se apaga en Settings, con `Notify when transfers finish`. (Windows only)
+- **New:** el ícono del Dock muestra una barra con el avance de las transferencias, amarilla en pausa y roja si algo falló. (macOS only)
+- **New:** Media Tools puede pedirle a FileManager S3 que baje los shots que faltan y suba los comps de otros vendors, todos de una vez, desde el tab `VENDOR COMPS` que llega con Media Tools 1.03.
+- **Improved:** el tiempo estimado de QUEUE ahora muestra horas y ya no salta cuando se mezclan archivos livianos y pesados.
+- **Improved:** la ventana sigue respondiendo durante una tanda larga de transferencias, también con el proyecto abierto en una pestaña.
+- **Improved:** bajar muchas carpetas llenas de archivos muy chicos es varias veces más rápido.
+- **Improved:** un archivo de Wasabi cuyo nombre Windows no puede guardar, como uno que termina en espacio o en punto, ya no se baja encima de otro: se saltea, el resto baja igual y un aviso te dice cuáles fueron. (Windows only)
+- **Improved:** mandar una transferencia (bajar, subir, mover, borrar o un Retry desde QUEUE) ya no congela la ventana: podés seguir trabajando mientras sale, también si mandás varias seguidas.
+- **Fixed:** si la ventana quedaba fuera de la pantalla, la app andaba pero no se la veía; ahora vuelve sola a su lugar. (Windows only)
+- **Fixed:** si un archivo de una descarga quedaba trabado, los que ya habían terminado seguían figurando sin terminar en QUEUE; ahora aparecen terminados enseguida.
+- **Fixed:** borrar, renombrar, mover, bajar o subir un archivo o una carpeta con un espacio al principio o al final del nombre, o con « - Tama» adentro (como `Toma - Tamara.mov`), podía actuar sobre otro de nombre parecido. Ahora cada operación usa el nombre exacto, y si hay dos parecidos se ven los dos.
+- **Fixed:** Cancel en QUEUE ahora también cancela las transferencias que recién mandaste y todavía se están preparando, y las que pidió otro programa al abrir la app; antes no hacía nada y seguían igual.
+- **Fixed:** si cerrás FileManager S3 con una transferencia recién pedida, que todavía se está preparando, ahora también pregunta antes; antes se cerraba y la transferencia se perdía sin aviso.
+- **Fixed:** arrastrar archivos o carpetas del panel Wasabi al Explorador o al escritorio vuelve a bajarlos: la descarga empieza al soltar, se ve en QUEUE, y los archivos aparecen en la carpeta cuando terminan de bajar. (Windows only)
+- **Fixed:** si mandás varias transferencias seguidas, QUEUE las muestra y las baja en el orden en que las pediste.
+- **Fixed:** si otro programa le pedía una descarga o una subida con FileManager S3 cerrado, la app se abría pero esa transferencia podía fallar con un aviso de que los servicios todavía estaban arrancando; ahora espera y la hace.
+- **Fixed:** si la app se quedaba quieta unos segundos, por ejemplo con la computadora muy cargada, una carpeta que se estaba listando o una transferencia que recién se preparaba podía fallar con «Backend S3 reiniciado»; ahora sigue.
+
 ## v1.05 (2026-12-28)
 
 - **Fixed:** si se cortaba un componente interno en medio de una descarga o una subida, la fila podía quedar abierta para siempre aunque el archivo hubiera llegado; ahora sigue y termina sola, y si no se puede queda como FAILED, con su Retry.
