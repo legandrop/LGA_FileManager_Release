@@ -1,5 +1,13 @@
 # What's new in LGA FileManager S3
 
+## v1.07 (2026-12-29)
+
+- **Improved:** subir archivos pesados es varias veces más rápido, si tu conexión a internet lo permite. (Windows only)
+- **Improved:** subir carpetas llenas de archivos muy chicos es casi el doble de rápido.
+- **Improved:** el tiempo estimado de QUEUE se acerca antes al real al empezar una tanda, sobre todo con una conexión lenta.
+- **Fixed:** si otra persona subía un archivo con el mismo nombre justo mientras vos lo subías, el tuyo lo pisaba, y si cancelabas lo borraba; ahora se conserva, el resto de la carpeta sube igual y, si son distintos, un aviso te dice cuál es. Con `Retry` en QUEUE elegís si reemplazarlo.
+- **Fixed:** si las transferencias se cortaban porque falló el motor interno de la app, sólo quedaban en rojo en QUEUE; ahora un aviso te dice cuántas no terminaron, y con `Retry` las volvés a pedir.
+
 ## v1.06 (2026-12-28)
 
 - **New:** el ícono de la barra de tareas muestra el progreso de las transferencias con una barra de color; al pasar el mouse ves cuánto falta y podés pausar. (Windows only)
