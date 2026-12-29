@@ -1,5 +1,10 @@
 # What's new in LGA FileManager S3
 
+## v1.08 (2026-12-29)
+
+- **Fixed:** bajar la última versión de un clip desde Hiero ahora la encuentra aunque unos renders del shot lleven el código del vendor en el nombre y otros no.
+- **Fixed:** con FileManager S3 anclado en la barra de tareas no se veía el progreso de las transferencias; ahora aparece el porcentaje sobre el ícono, y también se ven la pausa y los errores. (Windows only)
+
 ## v1.07 (2026-12-29)
 
 - **Improved:** subir archivos pesados es varias veces más rápido, si tu conexión a internet lo permite. (Windows only)
