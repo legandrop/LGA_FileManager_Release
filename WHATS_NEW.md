@@ -1,5 +1,9 @@
 # What's new in LGA FileManager S3
 
+## v1.09 (2026-12-30)
+
+- **New:** el panel de Wasabi ahora puede actualizarse solo también en proyectos de Client, cuando otra persona sube o borra algo y el proyecto tiene los avisos prendidos.
+
 ## v1.08 (2026-12-29)
 
 - **Fixed:** bajar la última versión de un clip desde Hiero ahora la encuentra aunque unos renders del shot lleven el código del vendor en el nombre y otros no.
